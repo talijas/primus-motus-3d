@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Primus Motus, škola tenisa</title>
+<meta name="claude:search" content="Single-page website in Croatian for the Primus Motus tennis school at Šalata. Scrolling plays one tennis game in photorealistic 3D at golden hour: the camera follows a large ball over the net and back, and each shot opens large photographs and information on children's group and private training, adult private lessons, the coach and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--clay:#a8401f;--clay-deep:#7d2a12;--line:#fff;--ball:#dcf02c;--cloth:#0f4a3c;--ink:#2b0d04}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--clay);color:var(--line);font:400 17px/1.5 Archivo,"Arial",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-stretch:125%;font-weight:850;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,50px)}
+h3{font-size:20px;font-weight:750;font-stretch:112%;line-height:1.2}
+a{color:inherit}
+button,.cta{font:750 17px/1 Archivo,Arial,sans-serif;font-stretch:112%;min-height:52px;padding:0 24px;border:0;border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cta{background:var(--ball);color:var(--ink)}
+.cta:hover{background:#ecfb62}
+:focus-visible{outline:3px solid var(--ball);outline-offset:4px}
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font-weight:850;font-stretch:125%;font-size:18px;text-decoration:none;line-height:44px;letter-spacing:-.01em;text-shadow:0 1px 10px #0a3027aa}
+.board{display:flex;background:var(--cloth);border:2px solid #fff;border-radius:3px}
+.board a{display:grid;justify-items:center;align-content:center;min-width:76px;min-height:54px;padding:4px 10px;text-decoration:none;font-size:13px;line-height:1.2}
+.board a+a{border-left:2px solid #ffffff40}
+.board b{font-weight:800;font-stretch:112%;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.board a[aria-current]{background:#fff;color:var(--cloth)}
+@media(max-width:720px){header{padding:10px 12px;align-items:center}.brand{font-size:15px;line-height:1;width:76px}.board a{min-width:46px;min-height:44px;padding:2px 5px}.board span{display:none}.board b{font-size:16px}}
+</style>
+<header>
+  <a class="brand" href="#pocetak">Primus Motus</a>
+  <nav class="board" aria-label="Rezultat i navigacija">
+    <a href="#pocetak" aria-label="0, početak"><b>0</b><span>Početak</span></a>
+    <a href="#djeca" aria-label="15, djeca"><b>15</b><span>Djeca</span></a>
+    <a href="#odrasli" aria-label="30, odrasli"><b>30</b><span>Odrasli</span></a>
+    <a href="#trener" aria-label="40, trener"><b>40</b><span>Trener</span></a>
+    <a href="#kontakt" aria-label="Gem, kontakt"><b>Gem</b><span>Kontakt</span></a>
+  </nav>
+</header>
+
+<style>
+main{position:relative;z-index:1}
+section{height:320vh;height:320svh;padding-bottom:150vh;padding-bottom:150svh;pointer-events:none}
+section:last-child{height:100vh;height:100svh;padding:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:96px clamp(16px,6vw,96px) 40px}
+section.r .stage{justify-content:flex-end}
+.box{pointer-events:auto;width:min(480px,100%);background:#a8401fee;border:6px solid #fff;padding:clamp(22px,2.6vw,36px);display:grid;gap:18px}
+#pocetak .stage::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,#0a3027d0,#0a302700 52%);-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+#pocetak .stage{align-items:flex-end;padding-bottom:clamp(28px,8vh,80px)}
+.hero{pointer-events:auto;display:grid;gap:20px;justify-items:start;width:min(620px,100%)}
+h1{font-size:clamp(50px,8.6vw,124px);line-height:.88;letter-spacing:-.035em;text-shadow:0 2px 30px #3a120699}
+.hero p{font-size:clamp(17px,1.5vw,21px);max-width:30em;font-weight:500;text-shadow:0 1px 12px #3a1206}
+.hero small{font-size:15px;text-shadow:0 1px 10px #3a1206}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+@media(max-width:720px){.stage,section.r .stage{align-items:flex-end;padding:70px 12px 16px}.box{border-width:4px;gap:12px;padding:18px;width:100%}body{font-size:16px}#pocetak .stage{padding:70px 18px 32px}#pocetak .stage::before{background:linear-gradient(#0a302700 45%,#0a3027e6 72%);-webkit-mask:none;mask:none;bottom:-1px}}
+</style>
+<main>
+<section id="pocetak"><div class="stage"><div class="hero">
+  <h1>Primus Motus</h1>
+  <p>Škola tenisa na Šalati. Grupni i privatni treninzi za djecu, privatni satovi za odrasle.</p>
+  <div class="row"><a class="cta" href="#kontakt">Dogovori trening</a><small>Skrolaj i odigraj jedan gem</small></div>
+</div></div></section>
+
+<style>
+.split{display:grid;gap:0;border-top:4px solid #fff}
+.split>div{padding:16px 0 0;display:grid;gap:4px}
+.split>div+div{margin-top:16px;border-top:4px solid #fff}
+figure{margin:0;border:6px solid #fff;pointer-events:none;will-change:transform}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+.duo{position:relative;width:min(56vw,860px);display:grid;justify-items:end}
+.duo figure{width:min(47vw,720px);aspect-ratio:3/2;max-height:48vh;justify-self:start}
+.duo h2{font-size:clamp(28px,2.6vw,40px)}.duo .box{gap:14px}
+.duo .box{width:min(430px,100%);margin-top:-15vh;position:relative;background:#a8401f}
+.r .duo{justify-items:start}.r .duo figure{justify-self:end}
+#odrasli img{object-position:50% 14%}
+#trener .duo{display:flex;align-items:flex-end}#trener figure{flex:none;width:auto;height:60vh;max-height:560px;aspect-ratio:8/13}#trener .box{margin:0 0 -5vh -26px}
+@media(max-width:720px){#trener .duo{display:grid}#trener .duo figure{width:auto;height:clamp(110px,23vh,200px);aspect-ratio:4/5;justify-self:start}#trener .box{margin:0}#trener img{object-position:50% 45%}.duo,.r .duo{width:100%;justify-items:stretch}.duo figure,.r .duo figure{width:100%;aspect-ratio:auto;height:clamp(96px,19vh,180px);border-width:4px;border-bottom:0;justify-self:stretch;transform:none!important}.duo .box{width:100%;margin:0}}
+</style>
+<section id="djeca"><div class="stage"><div class="duo"><figure><img src="djeca.jpg" alt="Četvero djece s reketima ispred mreže na zemljanom terenu" width="1536" height="1024"></figure><div class="box">
+  <h2>Tenis za djecu</h2>
+  <div class="split">
+    <div><h3>Grupni treninzi</h3><p>Djeca uče zajedno s vršnjacima: kretanje, udarci i igra preko mreže.</p></div>
+    <div><h3>Privatni treninzi</h3><p>Jedan trener i jedno dijete. Cijeli sat ide njegovim tempom.</p></div>
+  </div>
+</div></div></div></section>
+
+<section id="odrasli" class="r"><div class="stage"><div class="duo"><figure><img src="odrasli.jpg" alt="Igrač udara forhend na zemljanom terenu" width="1536" height="1024"></figure><div class="box">
+  <h2>Privatni satovi za odrasle</h2>
+  <p>Teren i trener samo su tvoji. Kreni od nule, vrati se nakon pauze ili popravi udarac koji te muči.</p>
+  <a class="cta" href="#kontakt">Dogovori trening</a>
+</div></div></div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:auto 1fr;column-gap:16px;border-top:4px solid #fff}
+.nums p{padding-top:14px;line-height:1.3}
+.nums p+p{border-left:4px solid #fff;padding-left:18px}
+.nums b{display:block;font-size:clamp(32px,3vw,42px);font-weight:850;font-stretch:112%;line-height:1;letter-spacing:-.03em;margin-bottom:4px}
+</style>
+<section id="trener"><div class="stage"><div class="duo"><figure><img src="tomica.jpg" alt="Tomica Pamučar" width="640" height="1040"></figure><div class="box">
+  <h2>Tomica Pamučar</h2>
+  <p>Vlasnik škole i završeni teniski trener. Zaljubljenik u tenis od malih nogu.</p>
+  <div class="nums"><p><b>10.000+</b>sati na terenu</p><p><b>10</b>godina poslovanja</p></div>
+</div></div></div></section>
+
+<style>
+.pick{display:grid;gap:8px}
+.pick button{background:none;color:#fff;border:2px solid #fff;min-height:46px;justify-content:flex-start;padding:0 16px;font-weight:650;font-size:16px}
+.pick button[aria-pressed=true]{background:#fff;color:var(--clay-deep)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;border-top:4px solid #fff;padding-top:14px}
+dt{font-weight:750}dd{margin:0}.blank{border-bottom:2px dashed #fff}
+#kontakt .box{gap:12px}#kontakt h2{font-size:clamp(26px,2.9vw,38px)}
+#msg{background:var(--clay-deep);padding:12px 14px;font-size:16px}
+</style>
+<section id="kontakt" class="r"><div class="stage"><div class="box">
+  <h2>Dogovori trening</h2>
+  <div class="pick" role="group" aria-label="Za koga je trening">
+    <button type="button" aria-pressed="true">Dijete, grupni trening</button>
+    <button type="button" aria-pressed="false">Dijete, privatni trening</button>
+    <button type="button" aria-pressed="false">Odrasli, privatni sat</button>
+  </div>
+  <p id="msg"></p>
+  <button type="button" class="cta" id="copy">Kopiraj upit</button>
+  <dl><dt>Telefon</dt><dd id="tel"><span class="blank">upisati broj</span></dd><dt>E-mail</dt><dd id="mail"><span class="blank">upisati adresu</span></dd><dt>Teren</dt><dd>Šalata, Zagreb</dd></dl>
+</div></div></section>
+</main>
+
+<script>
+/* PODACI ZA UREĐIVANJE: upiši telefon i e-mail; fotografije su djeca.jpg, odrasli.jpg i tomica.jpg */
+const PODACI={telefon:'',email:''};
+{
+  const $=i=>document.getElementById(i);
+  const link=(el,href,text)=>{const a=document.createElement('a');a.href=href;a.textContent=text;el.replaceChildren(a)};
+  if(PODACI.telefon)link($('tel'),'tel:'+PODACI.telefon.replace(/\s/g,''),PODACI.telefon);
+  if(PODACI.email)link($('mail'),'mailto:'+PODACI.email,PODACI.email);
+  const msgs=['Pozdrav, zanima me grupni trening za dijete na Šalati. Koji su slobodni termini?','Pozdrav, zanima me privatni trening za dijete na Šalati. Koji su slobodni termini?','Pozdrav, zanima me privatni sat tenisa na Šalati. Koji su slobodni termini?'];
+  const bs=[...document.querySelectorAll('.pick button')];
+  const pick=n=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('msg').textContent=msgs[n];$('copy').textContent='Kopiraj upit'};
+  bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Upit je kopiran'}catch{const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Tekst je označen, kopiraj ga'}};
+}
+</script>
+<script src="slike.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+/* ---------- pomoćne funkcije ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=.105; // loptica je povećana da nosi kadar
+
+/* ---------- putanja loptice: jedan gem ---------- */
+// svaki odsječak: od t0 do t1, od točke a do točke b, h = visina luka
+const P=[
+ [-1.2,0,[.75,2.25,11.4],[.6,2.75,11.3],.35],
+ [0,1.25,[.6,2.75,11.3],[-1.4,R,-5.6],.5],[1.25,2,[-1.4,R,-5.6],[-2.3,1.15,-11.6],.55],
+ [2,3.2,[-2.3,1.15,-11.6],[1.7,R,7.4],1.7],[3.2,4,[1.7,R,7.4],[2.2,1.1,11.6],.6],
+ [4,6.2,[2.2,1.1,11.6],[-.6,R,-8.6],7.6],[6.2,7,[-.6,R,-8.6],[-.9,1.5,-12],1.1],
+ [7,8.6,[-.9,1.5,-12],[.5,2.7,5.2],3],
+ [8.6,9.15,[.5,2.7,5.2],[-4.06,R,-3],0],[9.15,9.8,[-4.06,R,-3],[-4.9,R,-6.6],.75],[9.8,10.25,[-4.9,R,-6.6],[-5.2,R,-8],.22],[10.25,11.2,[-5.2,R,-8],[-5.35,R,-8.9],0]
+];
+const bounces=[1.25,3.2,6.2,9.15,9.8];
+function ballAt(t,o){
+  let s=P[0];for(const q of P)if(t>=q[0])s=q;
+  let k=clamp((t-s[0])/(s[1]-s[0]));if(s===P[P.length-1])k=1-(1-k)*(1-k);
+  const arc=4*s[4]*k*(1-k);
+  return o.set(lerp(s[2][0],s[3][0],k),lerp(s[2][1],s[3][1],k)+arc,lerp(s[2][2],s[3][2],k));
+}
+// za svaku cjelinu: vrijeme na početku i na kraju mirnog kadra
+const HOLD=[[-1,-.86],[.9,1],[2.8,2.92],[4.95,5.12],[11.1,11.2]];
+function timeAt(y){ // y u visinama ekrana
+  const L=3.2,i=clamp(Math.floor(y/L),0,4),q=y-i*L,[a,b]=HOLD[i];
+  if(i===4||q<.7)return lerp(a,b,clamp(q/.7));
+  const n=HOLD[i+1][0],k=(q-.7)/(L-.7);return lerp(b,n,k*.35+smooth(k)*.65);
+}
+
+/* ---------- kamera: [t, odmak x,y,z, pogled dx,dy,dz, kut] ---------- */
+const CAM=[
+ [-1.2,-.1,-.2,.92, 0,.05,0,48],[-.8,-.1,-.2,.95, 0,.05,0,48],[0,-.7,.1,2.6, 0,-.1,-1,52],
+ [.88,.2,.3,.98, 0,0,0,48],[1.03,.2,.3,.95, 0,0,0,48],[2,.9,.5,2.9, 0,0,0,46],
+ [2.78,-.2,.1,.92, 0,0,0,48],[2.95,-.2,.1,.92, 0,0,0,48],[4,-1.3,.8,3, 0,0,0,50],
+ [4.93,.15,.85,.85, 0,0,0,56],[5.15,.15,.85,.82, 0,0,0,56],[6.4,.5,1.2,3.2, 0,0,0,46],[7,.4,.5,2.8, 0,0,0,46],
+ [8.5,-.9,.2,2.7, 0,0,0,50],[9.15,.9,.7,2.4, 0,0,0,48],[10.4,.5,.34,1.4, 0,0,0,44],[11.2,.3,.17,.86, 0,.03,0,44]
+];
+function camAt(t,o){let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=smooth((t-a[0])/(b[0]-a[0]));for(let j=1;j<8;j++)o[j]=lerp(a[j],b[j],k)}
+
+function start(){
+const T=THREE,cv=document.getElementById('scene');
+const rd=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+rd.toneMapping=T.NoToneMapping;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const small=Math.min(innerWidth,innerHeight)<600;
+const sc=new T.Scene();sc.fog=new T.Fog(0xd9a05c,18,150);
+const cam=new T.PerspectiveCamera(46,1,.05,300);
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
+const tex=(c,rx=1,ry=1,srgb=true)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=rd.capabilities.getMaxAnisotropy();return t};
+const std=o=>new T.MeshStandardMaterial(o);
+const add=(g,m,x=0,y=0,z=0,cast=true,par=sc)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;par.add(o);return o};
+
+/* nebo i drveće: fotografija u krug oko terena, zrcaljena da nema šava */
+const IMG=window.SLIKE_IMG,SUN=new T.Vector3(-.53,.42,-.85).normalize();
+const sky=new T.Group();sc.add(sky);
+{const im=IMG.drvece,w=im.naturalWidth,h=im.naturalHeight;
+ const ph=tex(canvas(w,h,g=>{g.drawImage(im,0,0);g.globalCompositeOperation='destination-out';const f=g.createLinearGradient(0,0,0,h*.3);f.addColorStop(0,'#000');f.addColorStop(1,'#0000');g.fillStyle=f;g.fillRect(0,0,w,h*.3)}));
+ ph.wrapS=T.MirroredRepeatWrapping;ph.repeat.set(4,1);ph.wrapT=T.ClampToEdgeWrapping;
+ const dome=tex(canvas(16,512,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'#4f7fb8');s.addColorStop(.34,'#7ea5cf');s.addColorStop(.42,'#c3c2c0');s.addColorStop(.49,'#ffd28a');s.addColorStop(.505,'#3a2a12');s.addColorStop(1,'#6b3018');g.fillStyle=s;g.fillRect(0,0,w,h)}));
+ const mb=o=>new T.MeshBasicMaterial({side:T.BackSide,fog:false,...o});
+ sky.add(new T.Mesh(new T.SphereGeometry(140,32,32),mb({map:dome,color:new T.Color(.92,.95,1)})));
+ const ring=new T.Mesh(new T.CylinderGeometry(100,100,74,96,1,true),mb({map:ph,color:new T.Color(1.0,1.08,1.2),transparent:true,depthWrite:false}));ring.position.y=29;ring.rotation.y=.62;sky.add(ring);
+ const halo=(c,z,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:tex(canvas(128,128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,c);q.addColorStop(.25,c+'66');q.addColorStop(.6,c+'18');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,128,128)})),color:new T.Color(o,o*.8,o*.5),blending:T.AdditiveBlending,depthWrite:false,fog:false}));m.scale.setScalar(z);m.position.set(-.53,.31,-.85).normalize().multiplyScalar(94);sky.add(m)};
+ halo('#ffd9a0',110,.8);halo('#fff3d8',26,4);
+ const grass=new T.Mesh(new T.PlaneGeometry(130,130),new T.MeshBasicMaterial({color:0x4d4a22}));grass.rotation.x=-Math.PI/2;grass.position.y=-.05;sky.add(grass)}
+{const p=new T.PMREMGenerator(rd),s=new T.Scene();s.add(sky.clone());sc.environment=p.fromScene(s,.03).texture;p.dispose()}
+const sun=new T.DirectionalLight(0xffc583,6);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.004;sc.add(sun,sun.target);sc.environmentIntensity=1;
+const fill=new T.DirectionalLight(0xfff0e0,1.9);fill.position.set(6,7,14);sc.add(fill,new T.HemisphereLight(0xdbe8f8,0xd07a50,.8));
+
+/* zemlja: fotografija mrvljene cigle + karta svjetla (sjene krošnji) i tragova u mjerilu terena */
+const lum=(im,n,f)=>canvas(n,n,(g,w,h)=>{g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4)f(a,i,(a[i]*.35+a[i+1]*.5+a[i+2]*.15)/255);g.putImageData(d,0,0)});
+const clayT=tex(IMG.zemlja&&canvas(1024,1024,g=>g.drawImage(IMG.zemlja,0,0,1024,1024))),clayB=tex(lum(IMG.zemlja,small?512:1024,(a,i,l)=>{a[i]=a[i+1]=a[i+2]=clamp(l*1.9)*255}),1,1,false);
+const GW=21,GL=36.4;
+const mask=tex(canvas(1024,2048,(g,w,h)=>{const px=w/GW,X=x=>(x+GW/2)*px,Zz=z=>(z+GL/2)*h/GL;
+  // crveni kanal: koliko sunca dolazi; zeleni: ton podloge
+  const soft=(x,y,rx,ry,rot,c,a)=>{g.save();g.translate(x,y);g.rotate(rot);g.scale(1,ry/rx);const q=g.createRadialGradient(0,0,0,0,0,rx);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(.6,`rgba(${c},${a*.6})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(-rx,-rx,2*rx,2*rx);g.restore()};
+  g.fillStyle='rgb(0,128,0)';g.fillRect(0,0,w,h);g.globalCompositeOperation='lighter';
+  for(let i=0;i<150;i++)soft(rnd()*w,rnd()*h,60+rnd()*170,30+rnd()*70,rnd()*3,'0,60,0',.10+rnd()*.12);
+  g.lineWidth=2;for(let i=0;i<420;i++){const y=i/420*h+rnd()*4;g.strokeStyle=`rgba(0,${50+rnd()*60|0},0,${.05+rnd()*.16})`;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+18+rnd()*6,w*.7,y+18+rnd()*6,w,y);g.stroke()}
+  for(const z of[-12.4,12.4,-6,6])for(let i=0;i<70;i++)soft(X((rnd()-.5)*8),Zz(z+(rnd()-.5)*2.2),6+rnd()*34,3+rnd()*6,(rnd()-.5)*1.2,rnd()>.4?'0,120,0':'0,0,0',.35);
+  // sunce: osnova puna, pa oduzimamo sjene
+  g.fillStyle='rgb(255,0,0)';g.fillRect(0,0,w,h);g.globalCompositeOperation='multiply';
+  g.filter='blur(5px)';g.fillStyle='rgb(25,255,255)';g.fillRect(-20,-20,X(-7.3)+20,h+40);g.fillRect(-20,-20,w+40,Zz(-13.1)+20);g.filter='none';
+  const an=Math.atan2(.85,.53);for(let i=0;i<30;i++){const x=rnd()*w*1.1-w*.1,y=rnd()*h*.95;for(let j=0;j<16;j++)soft(x+(rnd()-.5)*150,y+(rnd()-.5)*260,26+rnd()*60,12+rnd()*22,an+(rnd()-.5)*.5,'60,255,255',.30)}
+ }),1,1,false);mask.wrapS=mask.wrapT=T.ClampToEdgeWrapping;
+const world=(m,ground)=>{m.onBeforeCompile=s=>{s.uniforms.uMask={value:mask};
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform sampler2D uMask;')
+   .replace('#include <map_fragment>',`vec4 wm=texture2D(uMask,vec2(vWp.x/${GW.toFixed(1)}+.5,.5-vWp.z/${GL}));
+    `+(ground?`vec2 w0=vWp.xz/1.15,w1=mat2(.8,.6,-.6,.8)*vWp.xz/2.7;vec3 c0=texture2D(map,w0).rgb,c1=texture2D(map,w1).rgb;
+    float dst=distance(vWp,cameraPosition);vec3 cc=mix(c0,c1,.35+.3*smoothstep(3.,14.,dst));float tone=.62+wm.g*.72;
+    diffuseColor.rgb*=cc*tone*vec3(.98,1.42,1.42);`:`#include <map_fragment>
+    diffuseColor.rgb*=.75+wm.g*.42;`))
+   .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directDiffuse*=mix(.16,1.,wm.r);reflectedLight.directSpecular*=wm.r;')}
+  ;m.customProgramCacheKey=()=>'w'+ground;return m};
+clayB.repeat.set(GW/1.15,GL/1.15);
+const ground=add(new T.PlaneGeometry(GW,GL),world(std({map:clayT,bumpMap:clayB,bumpScale:5,roughness:1,envMapIntensity:.75}),true),0,0,0,false);ground.rotation.x=-Math.PI/2;
+/* linije: kreda s nanesenim zrncima cigle */
+const lineT=tex(canvas(512,512,(g,w,h)=>{g.drawImage(IMG.zemlja,0,0,w,h);const d=g.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){const l=(a[i]*.4+a[i+1]*.6)/255,k=clamp((l-.30)*3.2+rnd()*.35-.55)*.8+.08;a[i]=lerp(238-rnd()*16,a[i],k);a[i+1]=lerp(231-rnd()*16,a[i+1],k);a[i+2]=lerp(218-rnd()*16,a[i+2],k)}g.putImageData(d,0,0)}));
+const lineM=world(std({map:lineT,roughness:.95,envMapIntensity:.75,polygonOffset:true,polygonOffsetFactor:-2}),false);
+const line=(x,z,w,l)=>{const g=new T.PlaneGeometry(w,l),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w*1.1+x*.37,u.getY(i)*l*1.1+z*.21);const m=add(g,lineM,x,.004,z,false);m.rotation.x=-Math.PI/2};
+for(const x of[-5.485,5.485,-4.115,4.115])line(x,0,.06,23.77);for(const z of[-11.885,11.885])line(0,z,10.97,.1);for(const z of[-6.4,6.4])line(0,z,8.23,.06);line(0,0,.06,12.8);for(const z of[-11.75,11.75])line(0,z,.06,.2);
+
+/* mreža */
+{const W=12.8,seg=64,sag=x=>1.07-.156*(1-Math.min(1,Math.abs(x)/6.4)**1.4);
+ const g=new T.PlaneGeometry(W,1,seg,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const top=p.getY(i)>0;p.setY(i,top?sag(p.getX(i)):.03)}g.computeVertexNormals();
+ const nt=tex(canvas(64,64,(c,w)=>{c.clearRect(0,0,w,w);c.strokeStyle='#14201c';c.lineWidth=6;c.strokeRect(0,0,w,w)}),W/.055,1/.055);
+ add(g,std({map:nt,transparent:true,alphaTest:.02,side:T.DoubleSide,roughness:.9}));
+ const band=(o,h,d)=>{const b=new T.BoxGeometry(W,h,d,seg,1,1),q=b.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,q.getY(i)+sag(q.getX(i))+o);b.computeVertexNormals();return b};
+ const white=std({color:0xded8ca,roughness:.95,map:tex(canvas(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${rnd()>.6?'170,84,44':'70,62,50'},${rnd()*.12})`;g.fillRect(rnd()*w,rnd()*h,2+rnd()*8,1)}}),24,1)});add(band(-.03,.075,.022),white);add(new T.BoxGeometry(.055,.91,.026),white,0,.455,0);
+ const post=std({color:0x174a3d,roughness:.4,metalness:.4});for(const x of[-6.4,6.4]){add(new T.CylinderGeometry(.045,.045,1.12,20),post,x,.56,0);add(new T.SphereGeometry(.05,16,12),post,x,1.12,0)}}
+
+/* ograda: fotografija platna, natpis preko nabora, žica iznad */
+const cloth=(w,txt)=>tex(canvas(small?2048:4096,small?256:512,(g,W,H)=>{const im=IMG.platno,iw=im.naturalWidth,ih=im.naturalHeight,tw=W/w*3.7,n=Math.ceil(W/tw);
+  for(let i=0;i<n;i++){g.save();g.translate(i*tw+(i%2?tw:0),0);g.scale(i%2?-1:1,1);g.drawImage(im,0,ih*.035,iw,ih*.945,0,0,tw+1,H);g.restore()}
+  if(txt){g.globalAlpha=.8;g.fillStyle='#f6f1e4';g.font=`850 ${H*.44}px Archivo,Arial`;try{g.fontStretch='expanded'}catch{}g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H*.47,W*.6);g.globalAlpha=1}}));
+const wire=tex(canvas(64,64,g=>{g.strokeStyle='#8d9490';g.lineWidth=5;g.beginPath();for(const o of[-64,0,64]){g.moveTo(o,0);g.lineTo(o+64,64);g.moveTo(o+64,0);g.lineTo(o,64)}g.stroke()}));
+const fence=(w,x,z,ry,txt)=>{const map=cloth(w,txt),m=add(new T.PlaneGeometry(w,2.6),std({map,side:T.DoubleSide,roughness:1,envMapIntensity:.85,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.26}),x,1.3,z,false);m.rotation.y=ry;
+  const wt=wire.clone();wt.repeat.set(w/.09,1.1/.09);const wm=add(new T.PlaneGeometry(w,1.1),std({map:wt,transparent:true,side:T.DoubleSide,roughness:.5,metalness:.5,depthWrite:false}),x,3.12,z,false);wm.rotation.y=ry;
+  const pm=std({color:0x3c4742,roughness:.45,metalness:.7});for(let i=0;i<=w/3;i++){const o=-w/2+i*3,c=Math.cos(ry),s=Math.sin(ry);add(new T.CylinderGeometry(.035,.035,3.7,10),pm,x+o*c-s*.06,1.85,z-o*s-c*.06,false)}
+  const rail=add(new T.CylinderGeometry(.025,.025,w,8),pm,x,3.65,z,false);rail.rotation.set(0,ry,Math.PI/2,'YXZ')};
+fence(21,0,-18.2,0,'PRIMUS MOTUS');fence(21,0,18.2,Math.PI);fence(36.4,-10.5,0,Math.PI/2);fence(36.4,10.5,0,-Math.PI/2);
+/* sudačka stolica, klupa, rasvjeta */
+{const w=std({color:0xe9e4d8,roughness:.6}),g=std({color:0x174a3d,roughness:.6}),m=std({color:0x59645f,roughness:.4,metalness:.6});
+ for(const[x,z]of[[-.35,-.35],[.35,-.35],[-.35,.35],[.35,.35]]){const l=add(new T.CylinderGeometry(.03,.03,1.95,8),w,7.7+x,.95,z);l.rotation.set(-z*.2,0,x*.2)}
+ for(let i=1;i<5;i++)add(new T.BoxGeometry(.05,.05,.7),w,7.32-(4-i)*.02,i*.36,0);add(new T.BoxGeometry(.65,.06,.65),g,7.7,1.93,0);add(new T.BoxGeometry(.06,.75,.65),g,8,2.3,0);
+ for(const z of[-3.4,3.4]){add(new T.BoxGeometry(.45,.07,1.9),g,8.4,.48,z);add(new T.BoxGeometry(.06,.45,1.9),g,8.64,.82,z);for(const k of[-.75,.75])add(new T.BoxGeometry(.4,.46,.06),w,8.4,.23,z+k)}
+ for(const[x,z]of[[-11.2,-12],[11.2,-12],[-11.2,12],[11.2,12]]){add(new T.CylinderGeometry(.07,.12,10,12),m,x,5,z);const h=add(new T.BoxGeometry(1.5,.5,.2),w,x,10,z);h.rotation.set(.4*Math.sign(-z)*-1,x>0?-.6:.6,0)}}
+
+/* ---------- loptica: šav + pravi filc u slojevima ---------- */
+const ball=new T.Group(),spin=new T.Group();ball.add(spin);sc.add(ball);
+{const w=small?1024:2048,h=w/2,sw=512,sh=256,pts=[],a=.71,b=.29,c=2*Math.sqrt(a*b);for(let i=0;i<200;i++){const s=i/200*Math.PI*2;pts.push(a*Math.cos(s)+b*Math.cos(3*s),a*Math.sin(s)-b*Math.sin(3*s),c*Math.sin(2*s))}
+ // udaljenost do šava u maloj rezoluciji, pa meko povećana
+ const sd=canvas(sw,sh,g=>{const d=g.createImageData(sw,sh);for(let y=0;y<sh;y++){const th=(y+.5)/sh*Math.PI,st=Math.sin(th),Y=Math.cos(th);for(let x=0;x<sw;x++){const ph=(x+.5)/sw*Math.PI*2,X=-Math.cos(ph)*st,Z=Math.sin(ph)*st;let m=-1;for(let i=0;i<600;i+=3){const q=X*pts[i]+Y*pts[i+1]+Z*pts[i+2];if(q>m)m=q}const v=Math.min(255,Math.acos(Math.min(1,m))*1020),k=(y*sw+x)*4;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=255}}g.putImageData(d,0,0)});
+ const S=canvas(w,h,g=>{g.imageSmoothingQuality='high';g.drawImage(sd,0,0,w,h)}).getContext('2d').getImageData(0,0,w,h).data;
+ const F=canvas(w,h,g=>{for(let x=0;x<3;x++)g.drawImage(IMG.filc,x*w/3,0,w/3+1,h*.667),g.drawImage(IMG.filc,x*w/3,h*.667,w/3+1,h*.667)}).getContext('2d').getImageData(0,0,w,h).data;
+ const out=(f)=>canvas(w,h,g=>{const d=g.createImageData(w,h);for(let i=0;i<w*h;i++){f(d.data,i*4,S[i*4]/1020);d.data[i*4+3]=255}g.putImageData(d,0,0)});
+ const col=out((o,i,q)=>{const s=smooth((q-.05)/.022),e=1-.38*(1-smooth((q-.072)/.05))*s,n=rnd()*14;o[i]=lerp(206-n,F[i]*.92*e,s);o[i+1]=lerp(200-n,F[i+1]*.99*e,s);o[i+2]=lerp(176-n,(F[i+2]*.9+18)*e,s)});
+ const fuzz=out((o,i,q)=>{const l=(F[i]*.3+F[i+1]*.6+F[i+2]*.1)/255,s=smooth((q-.06)/.03);o[i]=o[i+1]=o[i+2]=clamp((l-.5)*2.3+(rnd()-.5)*.22)*s*255});
+ const map=tex(col),am=tex(fuzz,1,1,false),geo=new T.SphereGeometry(R,96,64);
+ const core=new T.Mesh(geo,std({map,bumpMap:am,bumpScale:2.2,roughness:1,envMapIntensity:1}));core.castShadow=true;core.receiveShadow=true;spin.add(core);
+ const n=small?10:20;for(let i=1;i<=n;i++){const k=i/n,m=new T.Mesh(geo,std({map,alphaMap:am,alphaTest:.2+k*.62,roughness:1,color:new T.Color().setScalar(.72+.5*k),envMapIntensity:1.05}));m.scale.setScalar(1+.062*k);spin.add(m)}}
+
+/* ---------- reketi ---------- */
+function racket(c1,c2){
+  const g=new T.Group(),ph=o=>new T.MeshPhysicalMaterial({roughness:.42,metalness:.35,clearcoat:.8,clearcoatRoughness:.18,envMapIntensity:1.1,...o}),fr=ph({color:c1}),ac=ph({color:c2}),grip=std({color:0xb98d62,roughness:.95}),str=ph({color:0xe9dfbd,roughness:.35,metalness:0});
+  const A=.132,B=.172,el=[];for(let i=0;i<64;i++){const s=i/64*Math.PI*2;el.push(new T.Vector3(A*Math.sin(s),B*Math.cos(s),0))}
+  const tube=(p,r,m,closed)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(p,closed),closed?128:28,r,12,closed),m,0,0,0,true,g);
+  const rim=tube(el,.0105,fr,true);rim.scale.z=1.25;
+  tube(el.slice(6,20),.0108,ac).scale.z=1.27;tube(el.slice(45,59),.0108,ac).scale.z=1.27;
+  for(const s of[-1,1])tube([new T.Vector3(s*.099,-.114,0),new T.Vector3(s*.062,-.185,0),new T.Vector3(s*.026,-.25,0),new T.Vector3(s*.012,-.31,0)],.0105,fr).scale.z=1.2;
+  add(new T.CylinderGeometry(.0165,.0165,.06,8),ac,0,-.33,0,true,g);
+  add(new T.CylinderGeometry(.0165,.0185,.2,8),grip,0,-.45,0,true,g);
+  for(let i=0;i<9;i++){const r=add(new T.TorusGeometry(.0178,.0016,6,20),grip,0,-.365-i*.021,0,false,g);r.rotation.x=Math.PI/2+.25}
+  add(new T.CylinderGeometry(.021,.021,.015,8),fr,0,-.555,0,true,g);
+  const im=new T.InstancedMesh(new T.CylinderGeometry(.00085,.00085,1,5),str,35),o=new T.Object3D();let k=0;
+  for(let i=0;i<16;i++){const x=(i-7.5)*.0158,l=2*B*Math.sqrt(Math.max(0,1-(x/A)**2));o.position.set(x,0,0);o.rotation.set(0,0,0);o.scale.set(1,l,1);o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
+  for(let i=0;i<19;i++){const y=(i-9)*.0176,l=2*A*Math.sqrt(Math.max(0,1-(y/B)**2));o.position.set(0,y,0);o.rotation.set(0,0,Math.PI/2);o.scale.set(1,l,1);o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
+  im.castShadow=true;g.add(im);g.scale.setScalar(2.7);sc.add(g);return g}
+const rA=racket(0x17181a,0x25272a),rB=racket(0x17181a,0x25272a);
+// udarci: vrijeme, točka, nagib drške, os zamaha, smjer, domet
+const X=new T.Vector3(1,0,0),Yx=new T.Vector3(0,1,0);
+const hitsA=[{t:0,tilt:.32,ax:X,dir:-1,amp:.95},{t:4,tilt:1.25,ax:Yx,dir:1,amp:1.5},{t:8.6,tilt:.35,ax:X,dir:-1,amp:1.15}];
+const hitsB=[{t:2,tilt:-1.25,ax:Yx,dir:1,amp:1.5},{t:7,tilt:-1.0,ax:Yx,dir:1,amp:1.4}];
+const q1=new T.Quaternion(),q2=new T.Quaternion(),v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3(),Z=new T.Vector3(0,0,1);
+function pose(g,hits,t,face){
+  let h=hits[0];for(const k of hits)if(Math.abs(t-k.t)<Math.abs(t-h.t))h=k;
+  const d=t-h.t,L=1.7;ballAt(h.t,v1);v1.z+=face*(R+.02);
+  q1.setFromAxisAngle(Z,h.tilt);v2.set(0,-L,0).applyQuaternion(q1).add(v1); // zglob
+  const a=h.dir*h.amp*Math.tanh(d*2.6);q2.setFromAxisAngle(h.ax,a);
+  v3.copy(v1).sub(v2).applyQuaternion(q2).add(v2);
+  const away=Math.max(0,Math.abs(d)-(h.t===0&&d<0?1.3:.55));v3.y-=away*away*6;v3.x+=Math.sin(-h.tilt)*-1*away*2;
+  g.visible=away<.9;g.position.copy(v3);g.quaternion.copy(q2).multiply(q1);
+  if(h.t===0&&d<0){const k=1-smooth((t+.88)/.55);if(k>0){const c=ballAt(Math.min(t,-.86),tmp);v1.set(c.x+.36,c.y-.3,c.z-.42);q1.setFromEuler(new T.Euler(-.15,-.5,-.55));g.visible=true;g.position.lerp(v1,k);g.quaternion.slerp(q1,k)}}}
+
+/* prašina i otisci */
+const DN=90,dust=bounces.map((tb,bi)=>{const p=new Float32Array(DN*3),v=[];const c=ballAt(tb,new T.Vector3()),dir=ballAt(tb+.05,new T.Vector3()).sub(c);dir.y=0;dir.normalize();
+  for(let i=0;i<DN;i++){const an=rnd()*6.28,s=.3+rnd()*1.4;v.push([Math.cos(an)*s*.6+dir.x*s*1.1,.5+rnd()*1.9,Math.sin(an)*s*.6+dir.z*s*1.1])}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));
+  const m=new T.PointsMaterial({color:0xe09a66,size:bi===3?.16:.12,map:puff(),transparent:true,depthWrite:false});const o=new T.Points(g,m);o.frustumCulled=false;sc.add(o);
+  const mk=new T.Mesh(new T.CircleGeometry(.1,28),new T.MeshBasicMaterial({color:0x6e2710,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));mk.rotation.set(-Math.PI/2,0,Math.atan2(-dir.x,-dir.z));mk.scale.y=1.7;mk.position.set(c.x,.007,c.z);sc.add(mk);
+  return{tb,c,v,o,mk}});
+function puff(){return puff.t??=tex(canvas(64,64,g=>{const c=g.createRadialGradient(32,32,0,32,32,32);c.addColorStop(0,'#ffffffb0');c.addColorStop(1,'#ffffff00');g.fillStyle=c;g.fillRect(0,0,64,64)}))}
+const blob=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex(canvas(64,64,g=>{const c=g.createRadialGradient(32,32,0,32,32,32);c.addColorStop(0,'#1c0600d0');c.addColorStop(1,'#1c060000');g.fillStyle=c;g.fillRect(0,0,64,64)})),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-5}));blob.rotation.x=-Math.PI/2;sc.add(blob);
+
+/* ---------- objektiv: dubinska oštrina, odsjaj, film ---------- */
+const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:small?2:4,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});rt.depthTexture=new T.DepthTexture(4,4,T.UnsignedIntType);
+const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{value:rt.texture},d:{value:rt.depthTexture},F:{value:1},px:{value:new T.Vector2()},K:{value:1},n:{value:0}},defines:{TAPS:small?26:44},
+ vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`varying vec2 v;uniform sampler2D t,d;uniform float F,K,n;uniform vec2 px;
+ float Zd(vec2 u){float z=texture2D(d,u).x*2.-1.;return 2.*.05*300./(300.05-z*299.95);}
+ float coc(float z){return min(K*abs(z-F)/(z*F),K*1.15);}
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+n)*43758.5453);}
+ vec3 aces(vec3 c){c*=1.2;c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.432951)+.238081;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.);}
+ void main(){float z=Zd(v),c0=coc(z);vec3 s=min(textureLod(t,v,0.).rgb,vec3(9.));float w=1.,mr=K*1.15,a=h(gl_FragCoord.xy)*6.283;
+  for(int i=0;i<TAPS;i++){float f=(float(i)+.5)/float(TAPS),r=sqrt(f)*mr;a+=2.39996;vec2 u=v+vec2(cos(a),sin(a))*r*px;float zs=Zd(u),c=coc(zs);if(zs>z)c=min(c,c0*1.4);float m=smoothstep(r-1.2,r+1.2,c);vec3 q=min(textureLod(t,u,clamp(log2(max(c,1.))-1.4,0.,2.)).rgb,vec3(9.));s+=mix(s/w,q,m);w+=1.;}
+  s/=w;vec3 b=vec3(0.);for(int i=0;i<6;i++){float g=float(i)*1.047+a;vec2 o=vec2(cos(g),sin(g))*px;b+=textureLod(t,v+o*14.,4.).rgb+textureLod(t,v+o*44.,5.5).rgb;}b/=12.;
+  s+=max(b-.55,0.)*.22;s=mix(s,b,.05);
+  vec2 q=v-.5;s*=1.-dot(q,q)*.55;s=aces(s);s=mix(vec3(dot(s,vec3(.3,.6,.1))),s,.96);
+  s=mix(12.92*s,1.055*pow(max(s,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,s));
+  s+=(h(gl_FragCoord.xy+3.)-.5)*.028;gl_FragColor=vec4(s,1.);}`});
+const ps=new T.Scene(),pc=new T.OrthographicCamera(-1,1,1,-1,0,1);{const q=new T.Mesh(new T.PlaneGeometry(2,2),post);q.frustumCulled=false;ps.add(q)}
+function render(focus){const u=post.uniforms;u.F.value=Math.max(.3,focus-R*.6);u.K.value=rt.height*.0125;u.n.value=(u.n.value+1.7)%50;rd.setRenderTarget(rt);rd.render(sc,cam);rd.setRenderTarget(null);rd.render(ps,pc)}
+
+/* ---------- kadar ---------- */
+const bp=new T.Vector3(),sp=new T.Vector3(),tmp=new T.Vector3(),C=[];let W=1,H=1,side=1,mx=0,my=0;
+function frame(t,shift){
+  ballAt(t,bp);ball.position.copy(bp);
+  // spljoštavanje pri dodiru
+  let sq=0;for(const b of bounces)sq=Math.max(sq,1-Math.abs(t-b)/.035);ball.scale.set(1+sq*.14,1-sq*.26,1+sq*.14);if(sq>0)ball.position.y-=sq*R*.2;
+  let hz=0;for(const h of[0,2,4,7,8.6])hz=Math.max(hz,1-Math.abs(t-h)/.035);if(hz>0)ball.scale.set(1+hz*.13,1+hz*.13,1-hz*.3);
+  spin.rotation.set(.5-t*7,.6+t*.8,.35);
+  pose(rA,hitsA,t,1);pose(rB,hitsB,t,-1);
+  for(const d of dust){const s=t-d.tb,on=s>0&&s<.9;d.mk.visible=s>0;d.o.visible=on;if(on){const a=d.o.geometry.attributes.position;d.v.forEach((v,i)=>{const e=1-Math.exp(-s*3.2);a.setXYZ(i,d.c.x+v[0]*e*.7,.02+Math.max(0,v[1]*e*.55-s*s*.7),d.c.z+v[2]*e*.7)});a.needsUpdate=true;d.o.material.opacity=.75*(1-s/.9)**1.5}}
+  const hgt=clamp(1-(bp.y-R)/1.4);blob.visible=hgt>0;blob.position.set(bp.x,.009,bp.z);blob.scale.setScalar(R*(2.5+(1-hgt)*3));blob.material.opacity=hgt*.85;
+  // kamera prati izglađenu putanju
+  camAt(t,C);sp.set(0,0,0);for(let i=-4;i<=4;i++)sp.add(ballAt(t+i*.05,tmp));sp.multiplyScalar(1/9);
+  const far=W/H<.8?1.3:1;
+  cam.position.set(sp.x+C[1]*far+mx*.12,Math.max(.12,sp.y+C[2]*far-my*.06),sp.z+C[3]*far);
+  tmp.copy(sp).lerp(bp,.75);cam.lookAt(tmp.x+C[4],tmp.y+C[5],tmp.z+C[6]);cam.fov=C[7];
+  if(W/H<.8)cam.setViewOffset(W,H,0,H*.24*shift.y,W,H);else cam.setViewOffset(W,H,W*.2*shift.x,H*.0,W,H);
+  cam.updateProjectionMatrix();
+  sun.target.position.set(bp.x,0,bp.z-1);sun.position.copy(SUN).multiplyScalar(26).add(sun.target.position);
+  render(cam.position.distanceTo(bp))}
+
+// ako uređaj ne stiže, smanji razlučivost slike umjesto da skrolanje zapinje
+let Q=1,last=0,slow=0;
+const figs=innerWidth>720&&!still?[...document.querySelectorAll('.duo figure')]:[];
+const links=[...document.querySelectorAll('.board a')];let cur=NaN,want=0,run=0,sx=-1,sy=1,dirty=true,vh=1;
+const SH=[-1,-1,1,-1,1]; // na kojoj je strani loptica (tekst je na suprotnoj)
+function size(){W=cv.clientWidth;H=cv.clientHeight;vh=document.getElementById('pocetak').offsetHeight/3.2;rd.setPixelRatio(Math.min(devicePixelRatio||1,1.5)*Q);rd.setSize(W,H,false);rt.setSize(cv.width,cv.height);post.uniforms.px.value.set(1/cv.width,1/cv.height);cam.aspect=W/H;read()}
+function read(){want=scrollY/vh;const i=clamp(Math.round((want-.2)/3.2),0,4);links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));dirty=true;if(!run)run=requestAnimationFrame(tick)}
+function tick(now){run=0;const dt=now-last;last=now;if(dt<120){slow=slow*.9+dt*.1;if(slow>27&&Q>.5){Q*=.8;slow=16;size()}}if(!isFinite(cur))cur=want;
+  if(still){cur=clamp(Math.round(want/3.2),0,4)*3.2}else cur+=(want-cur)*.13;
+  const f=clamp(cur/3.2,0,4),i=Math.min(3,Math.floor(f)),k=smooth((f-i-.3)/.6);
+  const gap=1-smooth((f-i-.3)/.2)*(1-smooth((f-i-.78)/.2));
+  figs.forEach((g,n)=>{g.style.transform=`translate3d(0,${(clamp(cur-(n+1)*3.2,-1.2,2)*-7).toFixed(2)}vh,0)`});
+  frame(timeAt(cur),{x:lerp(SH[i],SH[i+1],k)*(f>=4?1:.35+.65*gap),y:.25+.75*gap});dirty=false;
+  if(!still&&Math.abs(want-cur)>.0006)run=requestAnimationFrame(tick)}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',size);
+if(matchMedia('(pointer:fine)').matches&&!still)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(!run)run=requestAnimationFrame(tick)});
+size();
+}
+// natpis na ogradi treba font; kratko ga pričekaj pa kreni
+if(window.THREE){const go=()=>{try{start()}catch(e){console.error(e);document.getElementById('scene').hidden=true}};
+ Promise.race([document.fonts.load('850 100px Archivo'),new Promise(r=>setTimeout(r,1200))]).then(()=>{window.SLIKE_IMG={};Promise.all(Object.entries(SLIKE).map(([k,u])=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{SLIKE_IMG[k]=i;ok()};i.onerror=no;i.src=u}))).then(go,go)})}
+}
+</script>
+</body>
+</html>
