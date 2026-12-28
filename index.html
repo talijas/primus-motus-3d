@@ -20,6 +20,7 @@ a{color:inherit}
 button,.cta{font:750 17px/1 Archivo,Arial,sans-serif;font-stretch:112%;min-height:52px;padding:0 24px;border:0;border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .cta{background:var(--ball);color:var(--ink)}
 .cta:hover{background:#ecfb62}
+.wa{background:#25d366;gap:10px}.wa:hover{background:#4be183}
 :focus-visible{outline:3px solid var(--ball);outline-offset:4px}
 #scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -70,7 +71,7 @@ h1{font-size:clamp(50px,8.6vw,124px);line-height:.88;letter-spacing:-.035em;text
 <section id="pocetak"><div class="stage"><div class="hero">
   <h1>Primus Motus</h1>
   <p>Škola tenisa na Šalati. Grupni i privatni treninzi za djecu, privatni satovi za odrasle.</p>
-  <div class="row"><a class="cta" href="#kontakt">Dogovori trening</a><small>Skrolaj i odigraj jedan gem</small></div>
+  <div class="row"><a class="cta" href="#kontakt">Dogovori trening</a><a class="cta wa" target="_blank" rel="noopener" href="https://wa.me/38598681765"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.4-4.6A8.6 8.6 0 1 1 7.8 19.7z"/><path d="M9 8.2c-.3 3.8 3 7 6.8 6.8l.4-2-2.2-.9-1 .9a5 5 0 0 1-2-2l.9-1-.9-2.2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a><small>Skrolaj i odigraj jedan gem</small></div>
 </div></div></section>
 
 <style>
@@ -85,8 +86,9 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .duo .box{width:min(430px,100%);margin-top:-15vh;position:relative;background:#a8401f}
 .r .duo{justify-items:start}.r .duo figure{justify-self:end}
 #odrasli img{object-position:50% 14%}
-#trener .duo{display:flex;align-items:flex-end}#trener figure{flex:none;width:auto;height:60vh;max-height:560px;aspect-ratio:8/13}#trener .box{margin:0 0 -5vh -26px}
-@media(max-width:720px){#trener .duo{display:grid}#trener .duo figure{width:auto;height:clamp(110px,23vh,200px);aspect-ratio:4/5;justify-self:start}#trener .box{margin:0}#trener img{object-position:50% 45%}.duo,.r .duo{width:100%;justify-items:stretch}.duo figure,.r .duo figure{width:100%;aspect-ratio:auto;height:clamp(96px,19vh,180px);border-width:4px;border-bottom:0;justify-self:stretch;transform:none!important}.duo .box{width:100%;margin:0}}
+.who{display:flex;align-items:center;gap:16px}.who img{flex:none;width:92px;height:auto;border:4px solid #fff}
+#trener .duo{display:flex;align-items:flex-end}#trener figure{flex:none;width:auto;height:60vh;max-height:560px;aspect-ratio:2/3}#trener .box{margin:0 0 -5vh -26px}
+@media(max-width:720px){#trener .duo{display:grid}#trener .duo figure{width:auto;height:clamp(110px,23vh,200px);aspect-ratio:4/5;justify-self:start}#trener .box{margin:0}#trener figure img{object-position:50% 30%}.who img{width:72px}.duo,.r .duo{width:100%;justify-items:stretch}.duo figure,.r .duo figure{width:100%;aspect-ratio:auto;height:clamp(96px,19vh,180px);border-width:4px;border-bottom:0;justify-self:stretch;transform:none!important}.duo .box{width:100%;margin:0}}
 </style>
 <section id="djeca"><div class="stage"><div class="duo"><figure><img src="djeca.jpg" alt="Četvero djece s reketima ispred mreže na zemljanom terenu" width="1536" height="1024"></figure><div class="box">
   <h2>Tenis za djecu</h2>
@@ -108,8 +110,8 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .nums p+p{border-left:4px solid #fff;padding-left:18px}
 .nums b{display:block;font-size:clamp(32px,3vw,42px);font-weight:850;font-stretch:112%;line-height:1;letter-spacing:-.03em;margin-bottom:4px}
 </style>
-<section id="trener"><div class="stage"><div class="duo"><figure><img src="tomica.jpg" alt="Tomica Pamučar" width="640" height="1040"></figure><div class="box">
-  <h2>Tomica Pamučar</h2>
+<section id="trener"><div class="stage"><div class="duo"><figure><img src="servis.jpg" alt="Tomica Pamučar servira na zemljanom terenu" width="880" height="1320"></figure><div class="box">
+  <div class="who"><img src="tomica.jpg" alt="Portret Tomice Pamučara" width="440" height="440"><h2>Tomica Pamučar</h2></div>
   <p>Vlasnik škole i završeni teniski trener. Zaljubljenik u tenis od malih nogu.</p>
   <div class="nums"><p><b>10.000+</b>sati na terenu</p><p><b>10</b>godina poslovanja</p></div>
 </div></div></div></section>
@@ -119,7 +121,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .pick button{background:none;color:#fff;border:2px solid #fff;min-height:46px;justify-content:flex-start;padding:0 16px;font-weight:650;font-size:16px}
 .pick button[aria-pressed=true]{background:#fff;color:var(--clay-deep)}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;border-top:4px solid #fff;padding-top:14px}
-dt{font-weight:750}dd{margin:0}.blank{border-bottom:2px dashed #fff}
+dt{font-weight:750}dd{margin:0;overflow-wrap:anywhere}dd a{text-underline-offset:3px}
 #kontakt .box{gap:12px}#kontakt h2{font-size:clamp(26px,2.9vw,38px)}
 #msg{background:var(--clay-deep);padding:12px 14px;font-size:16px}
 </style>
@@ -131,24 +133,32 @@ dt{font-weight:750}dd{margin:0}.blank{border-bottom:2px dashed #fff}
     <button type="button" aria-pressed="false">Odrasli, privatni sat</button>
   </div>
   <p id="msg"></p>
-  <button type="button" class="cta" id="copy">Kopiraj upit</button>
-  <dl><dt>Telefon</dt><dd id="tel"><span class="blank">upisati broj</span></dd><dt>E-mail</dt><dd id="mail"><span class="blank">upisati adresu</span></dd><dt>Teren</dt><dd>Šalata, Zagreb</dd></dl>
+  <a class="cta wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/38598681765"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.4-4.6A8.6 8.6 0 1 1 7.8 19.7z"/><path d="M9 8.2c-.3 3.8 3 7 6.8 6.8l.4-2-2.2-.9-1 .9a5 5 0 0 1-2-2l.9-1-.9-2.2z" fill="currentColor" stroke="none"/></svg>Pošalji na WhatsApp</a>
+  <dl><dt>Telefon</dt><dd id="tel"><a href="tel:+38598681765">+385 98 681 765</a></dd><dt>E-mail</dt><dd id="mail"><a href="mailto:tomica02@gmail.com">tomica02@gmail.com</a></dd><dt>Teren</dt><dd>Šalata, Zagreb</dd></dl>
 </div></div></section>
 </main>
 
+<style>
+footer{position:relative;z-index:2;background:#7d2a12f5;border-top:6px solid #fff;padding:28px clamp(16px,6vw,96px) 32px;display:flex;flex-wrap:wrap;gap:16px 56px;font-size:15px}
+footer p{line-height:1.5}footer b{display:block;font-weight:750}
+@media(max-width:720px){footer{border-top-width:4px;padding:22px 18px 28px}}
+</style>
+<footer>
+  <p><b>Primus Motus j.d.o.o. za usluge</b>Direktor: Tomica Pamučar</p>
+  <p><b>Sjedište</b>Ulica Ivana Meštrovića 35, 10040 Sesvete</p>
+  <p><b>OIB</b>30699055945</p>
+</footer>
+
 <script>
-/* PODACI ZA UREĐIVANJE: upiši telefon i e-mail; fotografije su djeca.jpg, odrasli.jpg i tomica.jpg */
-const PODACI={telefon:'',email:''};
+/* KONTAKT: broj za WhatsApp i e-mail za pripremljenu poruku. Vidljivi broj i adresa su u dijelu #kontakt. */
+const WHATSAPP='38598681765',EMAIL='tomica02@gmail.com';
 {
   const $=i=>document.getElementById(i);
-  const link=(el,href,text)=>{const a=document.createElement('a');a.href=href;a.textContent=text;el.replaceChildren(a)};
-  if(PODACI.telefon)link($('tel'),'tel:'+PODACI.telefon.replace(/\s/g,''),PODACI.telefon);
-  if(PODACI.email)link($('mail'),'mailto:'+PODACI.email,PODACI.email);
   const msgs=['Pozdrav, zanima me grupni trening za dijete na Šalati. Koji su slobodni termini?','Pozdrav, zanima me privatni trening za dijete na Šalati. Koji su slobodni termini?','Pozdrav, zanima me privatni sat tenisa na Šalati. Koji su slobodni termini?'];
   const bs=[...document.querySelectorAll('.pick button')];
-  const pick=n=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('msg').textContent=msgs[n];$('copy').textContent='Kopiraj upit'};
+  const pick=n=>{const t=encodeURIComponent(msgs[n]);bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('msg').textContent=msgs[n];
+    $('wa').href=`https://wa.me/${WHATSAPP}?text=${t}`;$('mail').firstElementChild.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Upit za trening')}&body=${t}`};
   bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
-  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Upit je kopiran'}catch{const r=document.createRange();r.selectNodeContents($('msg'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Tekst je označen, kopiraj ga'}};
 }
 </script>
 <script src="slike.js"></script>

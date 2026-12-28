@@ -10,11 +10,13 @@ Nema instalacije ni izgradnje. Otvori `index.html` u pregledniku ili objavi cije
 
 - `index.html`: tekst, izgled i 3D scena
 - `slike.js`: teksture za 3D scenu (cigla, filc, platno, drveće)
-- `djeca.jpg`, `odrasli.jpg`, `tomica.jpg`: fotografije uz tekst
+- `djeca.jpg`, `odrasli.jpg`, `servis.jpg`, `tomica.jpg`: fotografije uz tekst
+
+## Kontakt
+
+WhatsApp broj i e-mail za pripremljene poruke su na početku prve skripte u `index.html` (`WHATSAPP`, `EMAIL`). Vidljivi broj i adresa su u dijelu `#kontakt`, a WhatsApp gumb je i na početnom ekranu.
 
 ## Prije objave
 
-- Upiši telefon i e-mail u `PODACI` u datoteci `index.html`.
-- Gumb „Kopiraj upit“ samo kopira poruku, ništa ne šalje.
 - `djeca.jpg`, `odrasli.jpg` i teksture izrađene su umjetnom inteligencijom. Zamijeni ih pravim fotografijama kad budu spremne.
-- Provjeri imaš li pristanak za objavu fotografije `tomica.jpg`.
+- Provjeri pristanak za fotografije `servis.jpg` i `tomica.jpg`.
