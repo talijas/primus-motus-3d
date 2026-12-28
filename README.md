@@ -16,7 +16,6 @@ Nema instalacije ni izgradnje. Otvori `index.html` u pregledniku ili objavi cije
 
 WhatsApp broj i e-mail za pripremljene poruke su na početku prve skripte u `index.html` (`WHATSAPP`, `EMAIL`). Vidljivi broj i adresa su u dijelu `#kontakt`, a WhatsApp gumb je i na početnom ekranu.
 
-## Prije objave
+## Slike
 
-- `djeca.jpg`, `odrasli.jpg` i teksture izrađene su umjetnom inteligencijom. Zamijeni ih pravim fotografijama kad budu spremne.
-- Provjeri pristanak za fotografije `servis.jpg` i `tomica.jpg`.
+`djeca.jpg`, `odrasli.jpg` i teksture izrađene su umjetnom inteligencijom. Na `servis.jpg` i `tomica.jpg` je trener škole.
